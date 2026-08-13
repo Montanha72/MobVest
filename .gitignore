@@ -1,23 +1,112 @@
-### AL ###
-#Template for AL projects for Dynamics 365 Business Central
-#launch.json folder
-.vscode/
-#Cache folder
-.alcache/
-#Symbols folder
-.alpackages/
-#Snapshots folder
-.snapshots/
-#Testing Output folder
-.output/
-#Extension App-file
-*.app
-#Rapid Application Development File
-rad.json
-#Translation Base-file
-*.g.xlf
-#License-files
-*.bclicense
-*.flf
-#Test results file
-TestResults.xml
+# ==========================================
+# 🌍 Arquivos do Sistema Operacional e IDEs
+# ==========================================
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+Desktop.ini
+
+# VS Code
+.vscode/*
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json
+!.vscode/extensions.json
+*.code-workspace
+
+# IntelliJ IDEA / Eclipse / NetBeans
+.idea/
+*.iws
+*.iml
+*.ipr
+out/
+.classpath
+.project
+.settings/
+.factorypath
+.springBeans
+
+# ==========================================
+# ☕ Backend (Java / Maven / Gradle)
+# ==========================================
+# Compilação e Logs
+/backend/target/
+/backend/build/
+/backend/bin/
+*.class
+*.jar
+*.war
+*.ear
+*.nar
+*.zip
+*.tar.gz
+*.rar
+
+# Logs
+/backend/logs/
+*.log
+
+# Archivos temporários do Spring Boot / Frameworks
+/backend/.mvn/
+/backend/.gradle/
+/backend/gradle/wrapper/
+*.crash
+
+# Ficheiros de configuração local/sensíveis (chaves de API, passwords)
+/backend/src/main/resources/application-local.properties
+/backend/src/main/resources/application-local.yml
+/backend/src/main/resources/application-dev.properties
+/backend/src/main/resources/application-dev.yml
+/backend/.env
+
+# ==========================================
+# ⚛️ Frontend (React / Node / Vite / Next)
+# ==========================================
+# Dependências
+/frontend/node_modules/
+/frontend/.pnp
+/frontend/.pnp.js
+
+# Output de Build
+/frontend/dist/
+/frontend/build/
+
+# Logs de Erros de Pacotes
+/frontend/npm-debug.log*
+/frontend/yarn-debug.log*
+/frontend/yarn-error.log*
+/frontend/pnpm-debug.log*
+
+# Variáveis de Ambiente do Frontend (Nunca suba chaves privadas)
+/frontend/.env
+/frontend/.env.local
+/frontend/.env.development.local
+/frontend/.env.test.local
+/frontend/.env.production.local
+!/frontend/.env.example
+
+# Cache de Ferramentas Frontend
+/frontend/.eslintcache
+/frontend/.vite/
+/frontend/.next/
+
+# ==========================================
+# 🗄️ Banco de Dados & Docker
+# ==========================================
+# Dados locais persistidos por containers ou bancos embedded
+/database/data/
+*.sqlite
+*.sqlite3
+*.db
+
+# ==========================================
+# 📄 Documentação / Diversos
+# ==========================================
+# PDF gerados automaticamente, exportações temp
+/docs/*.pdf
+*.tmp
+*.bak
