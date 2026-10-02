@@ -1,17 +1,20 @@
-import { type ReactNode } from "react"
-import { Container } from '@mui/material';
-import styles from "./style.module.scss"
+import styles from "./style.module.scss";
+import { type ChildrenProps } from "../../types/common";
 
-interface containerProps {
-  children: ReactNode
+interface ContainerProps extends ChildrenProps {
+  borderColor?: "red" | "purple" | "blue" | "green";
 }
 
-function container( {children} : containerProps) {
-    return(
-        <Container maxWidth="sm" className={styles.container}
-            {children}
-        </Container>
-    )
+function Container({ children, borderColor }: ContainerProps) {
+  return (
+    <div
+      className={`${styles.container} ${
+        borderColor ? styles[borderColor] : ""
+      }`}
+    >
+      {children}
+    </div>
+  );
 }
 
-export default container
+export default Container;

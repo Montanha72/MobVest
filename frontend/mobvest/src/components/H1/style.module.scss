@@ -1,0 +1,9 @@
+.h1 {
+  font-family: var(--headline-font);
+  text-transform: uppercase;
+  color: var(--h1-color);
+  font-size: clamp(1.5rem, 3vw, 5rem);
+  font-weight: 700;
+  text-shadow: var(--shadow);
+  padding: 0 0 2vh 0;
+}

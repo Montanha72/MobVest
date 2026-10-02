@@ -1,0 +1,5 @@
+.img {
+  width: clamp(20px, 2vw, 40px);
+  height: auto;
+  object-fit: contain;
+}

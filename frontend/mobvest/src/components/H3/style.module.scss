@@ -1,0 +1,27 @@
+.h3{
+    font-family: var(--body-font);
+    text-transform: uppercase;
+    font-size: clamp(0.75rem, 1vw, 2rem);
+    font-weight: 600;
+    padding: 0 0 1vh 0;
+}
+
+.white {
+  color: var(--h3-white);
+}
+
+.red {
+  color: var(--h3-red);
+}
+
+.purple {
+  color: var(--h3-purple);
+}
+
+.blue {
+  color: var(--h3-blue);
+}
+
+.green {
+  color: var(--h3-green);
+}

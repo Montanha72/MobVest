@@ -1,0 +1,8 @@
+<svg version="1.2" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" width="96" height="96">
+	<defs>
+		<image  width="80" height="76" id="img1" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAFAAAABMAQMAAADAy6IOAAAAAXNSR0IB2cksfwAAAAZQTFRFAAAA//8AiNtwUAAAAAJ0Uk5TAP9bkSK1AAABTElEQVR4nI3SwY6CMBAG4A4lgRu+Ad148DEK8bDP4ZNAH8VH8AnWPoJHDya7Rw4meiAuQezOTNuN0WzWSSjfAcjwz4DAKvc5nkBsmiTS8Y2vmzCtp7wKW3lm3+JLPbE4ifPsmcflJrJb7F7m3WvxY+UnNSeGHITeMqcURNMyXQLYty8A7NuXeYUg5EEJZ0BeAy3IMWE29SMps0D9kRCzC95abGXFdJgZsU85Pr0OtFXgZOpAOdaGWBxTOSzXSm+g6HI5zK0qd48c3yJhwlkhsRW44YDKvScOiLibwQ0jKzqicEMeSTMO1Fsgaky5OJm2OIJeKxyyrbKeSV8LxH/8JR7IZqWy8zvy4rmwTHyMKEdmP4/kfwsca6azFW8URu5My+ngIDzpIHKSgZRvYHlII7O9YuKe0ISE+4si1v8MC0Wv3TFsHO4c4EL6Ov8AcojaB/cmzN8AAAAASUVORK5CYII="/>
+	</defs>
+	<style>
+	</style>
+	<use id="Background" href="#img1" x="8" y="8"/>
+</svg>

@@ -1,0 +1,28 @@
+.h2 {
+  font-family: var(--headline-font);
+  text-transform: uppercase;
+  color: var(--h2-color);
+  font-size: clamp(1.5rem, 2vw, 3rem);
+  font-weight: 700;
+  padding: 2vh 0 0 0;
+}
+
+.white {
+  text-shadow: var(--shadow-white);
+}
+
+.red {
+  text-shadow: var(--shadow-red);
+}
+
+.purple {
+  text-shadow: var(--shadow-purple);
+}
+
+.blue {
+  text-shadow: var(--shadow-blue);
+}
+
+.green {
+  text-shadow: var(--shadow-green);
+}

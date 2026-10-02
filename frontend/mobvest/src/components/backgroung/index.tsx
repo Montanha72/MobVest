@@ -1,11 +1,8 @@
-import { useEffect, useRef, type ReactNode } from "react";
-import styles from "./style.module.scss"
+import { useEffect, useRef } from "react";
+import styles from "./style.module.scss";
+import { type ChildrenProps } from "../../types/common";
 
-interface backgroundProps {
-  children: ReactNode
-}
-
-function Background( {children}: backgroundProps ) {
+function Background({ children }: ChildrenProps) {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
 
   useEffect(() => {
@@ -177,19 +174,15 @@ function Background( {children}: backgroundProps ) {
     };
   }, []);
 
-return (
-  <div className={styles.background}>
-    <canvas
-      ref={canvasRef}
-      className={styles.canvas}
-    />
+  return (
+    <div className={styles.wrapper}>
+      <div className={styles.background}>
+        <canvas ref={canvasRef} className={styles.canvas} />
+      </div>
 
-    <div className={styles.content}>
-      {children}
+      <main className={styles.content}>{children}</main>
     </div>
-  </div>
-);
-
+  );
 }
 
 export default Background;

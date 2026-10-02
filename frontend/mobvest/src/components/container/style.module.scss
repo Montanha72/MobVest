@@ -1,3 +1,34 @@
+@use "../../styles/variables" as *;
+
 .container{
-    background-color: aqua;
+    background-color: color-mix( in srgb, var(--bar-color) 80%, transparent);
+    border-top: var(--border-top);
+    border-right: var(--border-right);
+    border-bottom: var(--border-bottom);
+    border-left: var(--border-left);
+    display: flex;
+    flex-direction: column; 
+    align-items: flex-start;
+    justify-content: space-between;
+    width: 100%;
+    padding: 4vh 2vw;
+    border-radius: var(--border-radius);
+    box-sizing: border-box;
+    backdrop-filter: blur(16px);
+}
+
+.red {
+  border-color: var(--border-red);
+}
+
+.purple {
+  border-color: var(--border-purple);
+}
+
+.blue {
+  border-color: var(--border-blue);
+}
+
+.green {
+  border-color: var(--border-green);
 }

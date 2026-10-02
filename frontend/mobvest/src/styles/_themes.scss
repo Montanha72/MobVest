@@ -1,0 +1,172 @@
+@use "./variables" as *;
+
+:root {
+  // ==============================
+  // Cores
+  // ==============================
+
+  --primary-color: #{$primary-color};
+  --secondary-color: #{$secondary-color};
+  --terciary-color: #{$terciary-color};
+
+  --white: #{$white};
+  --purple: #{$purple};
+  --roxo: #{$modern-color};
+  --red: #{$red};
+  --pink: #{$primary-color};
+  --green: #{$terciary-color};
+  --blue: #{$secondary-color};
+  --black: #{$black};
+
+  --h3-white: #{$white};
+  --h3-purple: #{$purple};
+  --h3-red: #{$primary-color};
+  --h3-green: #{$terciary-color};
+  --h3-blue: #{$secondary-color};
+
+  --h1-color: var(--white);
+  --h2-color: var(--white);
+  --h3-color: #{$secondary-color};
+
+  --neutral-color: var(--black);
+  --bar-color: var(--black);
+  --line-color: var(--terciary-color);
+
+  // ==============================
+  // XPBar
+  // ==============================
+
+  --xpbar-background-color: var(--black);
+  --xpbar-color: var(--secondary-color);
+
+  // ==============================
+  // Bordas
+  // ==============================
+
+  --border-radius: 0px;
+  --border-width: #{$border-width-default};
+
+  --border-color: var(--secondary-color);
+
+  --border-top: var(--border-width) solid var(--border-color);
+  --border-right: 0px;
+  --border-bottom: var(--border-width) solid var(--border-color);
+  --border-left: 0px;
+
+  --border-red: var(--primary-color);
+  --border-purple: var(--roxo);
+  --border-blue: var(--blue);
+  --border-green: var(--green);
+
+  // ==============================
+  // Fontes
+  // ==============================
+
+  --headline-font: #{$headline-font};
+  --body-font: #{$body-font};
+  --label-font: #{$label-font};
+
+  // ==============================
+  // Shadow
+  // ==============================
+
+  --shadow: var(--secondary-color) 0px 0px 24px;
+  --shadow-white: #{$white} 0px 0px 24px;
+  --shadow-purple: #{$modern-color} 0px 0px 24px;
+  --shadow-red: #{$primary-color} 0px 0px 24px;
+  --shadow-green: #{$terciary-color} 0px 0px 24px;
+  --shadow-blue: #{$secondary-color} 0px 0px 24px;
+  --shadow-roxo: #{$modern-color} 0px 0px 24px;
+
+
+  // ==============================
+  // Pie
+  // ==============================
+
+  --pie-color-1: var(--green);
+  --pie-color-2: var(--pink);
+  --pie-color-3: var(--blue);
+  --pie-color-4: var(--roxo);
+
+  // ==============================
+  // Outros
+  // ==============================
+
+  --display: block;
+}
+
+[data-theme="modern"] {
+  // ==============================
+  // Cores
+  // ==============================
+
+  --primary-color: #{$modern-color};
+
+  --h3-white: #{$white};
+  --h3-purple: #{$white};
+  --h3-red: #{$white};
+  --h3-green: #{$white};
+  --h3-blue: #{$white};
+
+  --h1-color: var(--purple);
+  --h2-color: var(--white);
+  --h3-color: var(--white);
+
+  --neutral-color: #{$background-color};
+  --bar-color: #{$bar-color};
+  --line-color: var(--primary-color);
+
+  // ==============================
+  // XPBar
+  // ==============================
+
+  --xpbar-background-color: color-mix(in srgb, var(--roxo) 30%, transparent);
+  --xpbar-color: var(--roxo);
+
+  // ==============================
+  // Bordas
+  // ==============================
+
+  --border-radius: 8px;
+  --border-width: 0.5px;
+
+  --border-color: color-mix(in srgb, var(--purple) 10%, transparent);
+
+  --border-top: var(--border-width) solid var(--border-color);
+  --border-right: var(--border-width) solid var(--border-color);
+  --border-bottom: var(--border-width) solid var(--border-color);
+  --border-left: var(--border-width) solid var(--border-color);
+
+  --border-red: var(--border-color);
+  --border-purple: var(--border-color);
+  --border-blue: var(--border-color);
+  --border-green: var(--border-color);
+
+  // ==============================
+  // Shadow
+  // ==============================
+
+  --shadow: none;
+  --shadow-white: none;
+  --shadow-purple: none;
+  --shadow-red: none;
+  --shadow-green: none;
+  --shadow-blue: none;
+  --shadow-roxo: none;
+
+
+  // ==============================
+  // Pie
+  // ==============================
+
+  --pie-color-1: var(--primary-color);
+  --pie-color-2: var(--pink);
+  --pie-color-3: var(--blue);
+  --pie-color-4: var(--green);
+
+  // ==============================
+  // Outros
+  // ==============================
+
+  --display: none;
+}
