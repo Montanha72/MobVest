@@ -23,8 +23,18 @@
 .content {
   position: relative;
   z-index: 1;
-  padding: 5vw;
-  display: flex;
-  flex-direction: column;
-  gap: 4vh;
+
+  width: 100%;
+  min-height: 100vh;
+
+  box-sizing: border-box;
+
+  transition:
+    margin-left 0.3s ease,
+    width 0.3s ease;
+}
+
+.content_menu_open {
+  width: 80%;
+  margin-left: 20%;
 }

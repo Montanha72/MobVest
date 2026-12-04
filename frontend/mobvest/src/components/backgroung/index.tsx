@@ -2,7 +2,11 @@ import { useEffect, useRef } from "react";
 import styles from "./style.module.scss";
 import { type ChildrenProps } from "../../types/common";
 
-function Background({ children }: ChildrenProps) {
+interface BackgroudProps extends ChildrenProps {
+  isMenuOpen: boolean;
+}
+
+function Background({ children, isMenuOpen }: BackgroudProps) {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
 
   useEffect(() => {
@@ -180,7 +184,13 @@ function Background({ children }: ChildrenProps) {
         <canvas ref={canvasRef} className={styles.canvas} />
       </div>
 
-      <main className={styles.content}>{children}</main>
+      <main
+        className={`${styles.content} ${
+          isMenuOpen ? styles.content_menu_open : ""
+        }`}
+      >
+        {children}
+      </main>
     </div>
   );
 }

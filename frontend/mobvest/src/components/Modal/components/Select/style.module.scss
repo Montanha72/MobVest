@@ -1,0 +1,155 @@
+.category_select {
+  position: relative;
+
+  width: 100%;
+}
+
+.trigger {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  width: 100%;
+
+  padding: 2vh 1vw;
+
+  border: none;
+  border-radius: 4px;
+
+  background: var(--bar-color);
+  color: var(--white);
+
+  font-family: var(--body-font);
+  font-size: clamp(0.5rem, 1vw, 2rem);
+
+  cursor: pointer;
+
+  transition:
+    background-color 0.2s ease,
+    box-shadow 0.2s ease;
+
+  &:hover {
+    background: var(--bar-color);
+  }
+}
+
+.category_select.open {
+  .trigger {
+    box-shadow: 0 0 0 1px var(--primary-color);
+  }
+
+  .arrow {
+    transform: rotate(180deg);
+  }
+}
+
+.selected_text {
+  color: var(--white);
+}
+
+.placeholder {
+  color: color-mix(in srgb, var(--white) 50%, transparent);
+}
+
+.arrow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 32px;
+  height: 16px;
+
+  color: color-mix(in srgb, var(--white) 50%, transparent);
+
+  transition: transform 0.2s ease;
+
+  svg {
+    width: 28px;
+    height: 28px;
+  }
+}
+
+/* =========================
+   OPTIONS
+========================= */
+
+.options {
+  position: absolute;
+  top: calc(100% + 5px);
+  left: 0;
+
+  z-index: 1000;
+
+  width: 100%;
+  max-height: 20vh;
+
+  box-sizing: border-box;
+
+  padding: 4px;
+
+  background: var(--bar-color);
+  border: 1px solid color-mix(in srgb, var(--primary-color) 25%, transparent);
+  border-radius: 4px;
+
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+
+  overflow-y: auto;
+
+  animation: dropdownIn 0.15s ease;
+}
+
+.option {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  width: 100%;
+  height: 4vh;
+
+  padding: 2.5vh 0.75vw;
+
+  border: none;
+  border-radius: 2px;
+
+  background: transparent;
+  color: color-mix(in srgb, var(--white) 60%, transparent);
+
+  font-family: var(--body-font);
+  font-size: clamp(0.5rem, 0.8vw, 1rem);
+  text-align: left;
+
+  cursor: pointer;
+
+  transition:
+    background-color 0.15s ease,
+    color 0.15s ease;
+
+  &:hover {
+    background: color-mix(in srgb, var(--primary-color) 40%, transparent);
+    color: var(--white);
+  }
+}
+
+.option.selected {
+  background: var(--primary-color);
+  color: var(--white);
+}
+
+.check {
+  color: var(--white);
+
+  font-size: 0.7rem;
+  font-weight: bold;
+}
+
+@keyframes dropdownIn {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

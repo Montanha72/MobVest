@@ -129,3 +129,30 @@ table {
   border-collapse: collapse;
   border-spacing: 0;
 }
+
+html {
+  background-color: var(--black);
+}
+
+* {
+  scrollbar-width: 0px;
+  scrollbar-color: color-mix(in srgb, var(--primary-color) 50%, transparent)
+    color-mix(in srgb, var(--neutral-color) 90%, transparent);
+
+  &::-webkit-scrollbar {
+    width: 3px;
+  }
+
+  &::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  &::-webkit-scrollbar-thumb {
+    background: #333;
+    border-radius: 10px;
+  }
+
+  &::-webkit-scrollbar-thumb:hover {
+    background: #555;
+  }
+}

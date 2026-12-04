@@ -1,0 +1,242 @@
+.date_select {
+  position: relative;
+  width: 100%;
+}
+
+.trigger {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+
+  width: 100%;
+
+  padding: 2vh 1vw;
+
+  border: 1px solid transparent;
+  border-radius: 3px;
+
+  background: var(--bar-color);
+  color: var(--white);
+
+  font-family: var(--body-font);
+  font-size: clamp(0.5rem, 1vw, 2rem);
+  text-align: left;
+
+  cursor: pointer;
+  transition:
+    border-color 0.2s,
+    background 0.2s;
+
+  &:hover {
+    background: var(--bar-color);
+  }
+}
+
+.open .trigger {
+  border-color: var(--primary-color);
+}
+
+.calendar_icon {
+  width: 17px;
+  height: 17px;
+  flex-shrink: 0;
+  color: color-mix(in srgb, var(--white) 50%, transparent);
+}
+
+.date_text,
+.placeholder {
+  flex: 1;
+}
+
+.placeholder {
+  color: color-mix(in srgb, var(--white) 50%, transparent);
+}
+
+.arrow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 16px;
+  flex-shrink: 0;
+  color: color-mix(in srgb, var(--white) 50%, transparent);
+  transition: transform 0.2s;
+}
+
+.open .arrow {
+  transform: rotate(180deg);
+}
+
+/* CALENDÁRIO */
+
+.calendar {
+  position: absolute;
+  bottom: calc(100% + 6px);
+  left: 0;
+  z-index: 1100;
+
+  width: 290px;
+  max-width: calc(100vw - 40px);
+  padding: 12px;
+
+  background: var(--bar-color);
+  border: 1px solid color-mix(in srgb, var(--white) 50%, transparent);
+  border-radius: 5px;
+
+  box-shadow: 0 12px 35px rgba(0, 0, 0, 0.45);
+
+  animation: calendarIn 0.15s ease;
+}
+
+.calendar_header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  margin-bottom: 12px;
+}
+
+.month_title {
+  color: var(--white);
+  font-family: var(--body-font);
+  font-size: clamp(0.5rem, 1vw, 2rem);
+  font-weight: 600;
+  text-transform: capitalize;
+}
+
+.month_arrow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 32px;
+  height: 32px;
+  padding: 0;
+
+  border: none;
+  border-radius: 3px;
+
+  background: transparent;
+  color: color-mix(in srgb, var(--white) 50%, transparent);
+
+  font-size: 1.4rem;
+  cursor: pointer;
+
+  &:hover {
+    background: var(--primary-color);
+    color: var(--white);
+  }
+}
+
+/* GRADE DO CALENDÁRIO */
+
+.calendar_grid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 3px;
+}
+
+.week_day {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  height: 28px;
+
+  color: color-mix(in srgb, var(--white) 50%, transparent);
+  font-family: var(--body-font);
+  font-size: clamp(0.5rem, 0.8vw, 1rem);
+  font-weight: 700;
+}
+
+.day {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 100%;
+  aspect-ratio: 1;
+
+  padding: 0;
+
+  border: 1px solid transparent;
+  border-radius: 50%;
+
+  background: transparent;
+  color: var(--white);
+
+  font-family: var(--body-font);
+  font-size: 0.68rem;
+
+  cursor: pointer;
+  transition:
+    background 0.15s,
+    color 0.15s;
+
+  &:hover {
+    background: var(--primary-color);
+    color: var(--white);
+  }
+}
+
+.other_month {
+  color: color-mix(in srgb, var(--white) 30%, transparent);
+}
+
+.today {
+  border-color: var(--primary-color);
+}
+
+.day.selected {
+  border-color: var(--primary-color);
+  background: var(--primary-color);
+  color: var(--white);
+
+  &:hover {
+    border-color: var(--light-color);
+  }
+}
+
+/* BOTÃO HOJE */
+
+.today_button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+
+  width: 100%;
+  margin-top: 12px;
+  padding: 12px 2px 2px;
+
+  border: none;
+  border-top: 1px solid color-mix(in srgb, var(--white) 50%, transparent);
+
+  background: transparent;
+  color: var(--primary-color);
+
+  font-family: var(--body-font);
+  font-size: 0.7rem;
+  font-weight: 600;
+
+  cursor: pointer;
+
+  &:hover {
+    color: var(--light-color);
+  }
+
+  span {
+    font-size: 1.1rem;
+  }
+}
+
+@keyframes calendarIn {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

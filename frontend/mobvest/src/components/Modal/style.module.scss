@@ -1,0 +1,527 @@
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 20px;
+
+  background: rgba(0, 0, 0, 0.7);
+
+  animation: fadeIn 0.2s ease;
+}
+
+.modal {
+  min-width: 40vw;
+
+  max-height: 90vh;
+
+  overflow: visible;
+  
+  border-radius: 10px;
+
+  background-color: color-mix(in srgb, var(--bar-color) 1%, transparent);
+
+  backdrop-filter: blur(32px);
+
+  color: var(--white);
+
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
+
+  animation: modalIn 0.2s ease;
+  box-sizing: border-box;
+  padding: 2vh 2vw;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  padding: 2vh 1vw;
+
+  border-bottom: 1px solid var(--primary-color);
+}
+
+.title {
+  text-shadow: var(--shadow-red);
+  font-family: var(--headline-font);
+  font-size: clamp(1.5rem, 2vw, 3rem);
+  font-weight: 700;
+  padding: 0 0 2vh 0;
+}
+
+.subtitle {
+  text-transform: uppercase;
+  color: var(--light-color);
+  font-family: var(--label-font);
+  font-size: clamp(0.5rem, 1vw, 2rem);
+  font-weight: 500;
+}
+
+.close {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 32px;
+  height: 32px;
+
+  padding: 0;
+
+  border: none;
+  border-radius: 50%;
+
+  background-color: transparent;
+  color: var(--text-color);
+
+  font-size: 2.2rem;
+  line-height: 1;
+
+  cursor: pointer;
+
+  transition:
+    color 0.2s ease,
+    transform 0.5s ease;
+
+  &:hover {
+    color: var(--primary-color);
+    transform: scale(1.2);
+  }
+}
+
+.form {
+  padding: 3vh 0 1vh;
+}
+
+/* =========================
+   EXPENSE / INCOME
+========================= */
+
+.type_switch {
+  display: flex;
+
+  width: 100%;
+
+  margin-bottom: 2vh;
+
+  background: var(--bar-color);
+  border: 1px solid var(--modal-border-color);
+  border-radius: 4px;
+}
+
+.type_button {
+  flex: 1;
+
+  border: none;
+  border-radius: 4px;
+
+  background: transparent;
+
+  color: color-mix(in srgb, var(--primary-color) 70%, transparent);
+  font-family: var(--label-font);
+  font-size: clamp(0.5rem, 0.75vw, 2rem);
+  font-weight: 700;
+  letter-spacing: 0.08rem;
+
+  padding: 1vh 0;
+
+  cursor: pointer;
+
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease;
+
+  &.active {
+    background: var(--primary-color);
+    color: var(--white);
+    font-weight: 700;
+  }
+
+  &:hover:not(.active) {
+    color: var(--white);
+  }
+}
+
+/* =========================
+   FIELDS
+========================= */
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 1vh;
+
+  min-width: 0;
+}
+
+.label {
+  display: block;
+
+  font-family: var(--label-font);
+  font-size: clamp(0.5rem, 0.75vw, 2rem);
+  font-weight: 700;
+  letter-spacing: 0.08rem;
+
+  color: var(--modal-label);
+}
+
+.input{
+  width: 100%;
+
+  padding: 2vh 1vw;
+
+  box-sizing: border-box;
+  border: none;
+  border-radius: 4px;
+
+  outline: none;
+
+  background: var(--bar-color);
+  color: var(--white);
+
+  font-family: var(--body-font);
+  font-size: clamp(0.5rem, 1vw, 2rem);
+
+  transition:
+    background-color 0.2s ease,
+    box-shadow 0.2s ease;
+
+  &::placeholder {
+    color: color-mix(in srgb, var(--white) 50%, transparent);
+  }
+
+  &:focus {
+    background: var(--bar-color);
+    box-shadow: 0 0 0 1px var(--primary-color);
+  }
+}
+
+/* =========================
+   AMOUNT
+========================= */
+
+.amount_wrapper {
+  display: flex;
+  align-items: center;
+
+  padding: 1vh 1vw;
+
+  background: var(--bar-color);
+  border-radius: 4px;
+
+  transition: box-shadow 0.2s ease;
+
+  &:focus-within {
+    box-shadow: 0 0 0 1px var(--primary-color);
+  }
+}
+
+.currency {
+  margin-right: 8px;
+
+  color: var(--white);
+
+  font-family: var(--label-font);
+  font-size: clamp(1rem, 1.5vw, 3rem);
+  font-weight: 700;
+}
+
+.amount_input {
+  width: 100%;
+
+  border: none;
+  outline: none;
+
+  background: transparent;
+
+  color: var(--white);
+
+  font-family: var(--body-font);
+  font-size: 2rem;
+  font-weight: 700;
+
+  &::placeholder {
+    color: color-mix(in srgb, var(--white) 30%, transparent);
+  }
+
+  /* Remove arrows */
+  &::-webkit-outer-spin-button,
+  &::-webkit-inner-spin-button {
+    margin: 0;
+    appearance: none;
+  }
+
+  &[type="number"] {
+    appearance: textfield;
+  }
+}
+
+/* =========================
+   GRID
+========================= */
+
+.grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+
+  gap: 12px;
+
+  margin-top: 14px;
+}
+
+/* =========================
+   FREQUENCY
+========================= */
+
+.frequency_container {
+  display: flex;
+  align-items: center;
+
+  padding-top: 17px;
+}
+
+.frequency_header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.frequency_description {
+  display: block;
+
+  margin-top: 3px;
+  text-transform: uppercase;
+  font-family: var(--label-font);
+  font-size: clamp(0.25rem, 0.6vw, 1rem);
+  letter-spacing: 0.06rem;
+
+  color: color-mix(in srgb, var(--white) 50%, transparent);
+}
+
+/* Toggle */
+
+.toggle {
+  position: relative;
+
+  width: 32px;
+  height: 18px;
+
+  flex-shrink: 0;
+
+  padding: 2px 4px;
+
+  border: none;
+  border-radius: 20px;
+
+  background: color-mix(in srgb, var(--primary-color) 25%, transparent);
+
+  cursor: pointer;
+
+  transition: background-color 0.2s ease;
+
+  &:focus-visible {
+    outline: 1px solid var(--primary-color);
+    outline-offset: 2px;
+  }
+
+  span {
+    display: block;
+
+    width: 12px;
+    height: 12px;
+
+    border-radius: 50%;
+
+    background: var(--white);
+
+    transition: transform 0.2s ease;
+  }
+}
+
+.toggle_active {
+  background: var(--primary-color);
+
+  span {
+    transform: translateX(13px);
+    background: white;
+  }
+}
+
+/* =========================
+   RECURRING OPTIONS
+========================= */
+
+.recurring_box {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+
+  margin-top: 14px;
+  padding: 12px 0; 
+
+  border-radius: 4px;
+}
+
+.recurring_box .field {
+  flex: 1;
+}
+
+.input_disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+/* Checkbox */
+
+.checkbox_label {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+
+  padding-top: 17px;
+
+  cursor: pointer;
+
+  font-family: var(--label-font);
+  font-size: clamp(0.25rem, 0.75vw, 2rem);
+  font-weight: 700;
+
+  color: color-mix(in srgb, var(--white) 75%, transparent);
+
+  input {
+    display: none;
+  }
+}
+
+.checkbox_custom {
+  width: 14px;
+  height: 14px;
+
+  border: 1px solid color-mix(in srgb, var(--white) 50%, transparent);
+  border-radius: 2px;
+
+  background: var(--bar-color);
+
+  transition:
+    background-color 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.checkbox_label input:checked + .checkbox_custom {
+  border-color: var(--primary-color);
+  background: var(--primary-color);
+
+  &::after {
+    content: "✓";
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    height: 100%;
+
+    color: white;
+
+    font-size: 9px;
+  }
+}
+
+/* =========================
+   SUBMIT
+========================= */
+
+.submit {
+  width: 100%;
+  padding: 2vh 0;
+
+  margin-top: 20px;
+
+  border: none;
+  border-radius: 8px;
+
+  background: var(--primary-color);
+  color: white;
+
+  font-family: var(--headline-font);
+  font-size: clamp(0.5rem, 1.1vw, 1rem);
+  font-weight: 700;
+
+  text-transform: uppercase;
+
+  cursor: pointer;
+
+  transition:
+    background-color 0.2s ease,
+    transform 0.15s ease,
+    color 0.2s ease;
+
+  &:hover {
+    background: var(--light-color);
+    color: var(--black);
+  }
+
+  &:active {
+    transform: scale(0.98);
+  }
+}
+
+/* =========================
+   ANIMATIONS
+========================= */
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes modalIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.98);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* =========================
+   RESPONSIVE
+========================= */
+
+@media (max-width: 500px) {
+  .overlay {
+    padding: 10px;
+  }
+
+  .modal {
+    padding: 15px;
+  }
+
+  .grid {
+    grid-template-columns: 1fr;
+  }
+
+  .frequency_container {
+    padding-top: 0;
+  }
+
+  .recurring_box {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .checkbox_label {
+    height: auto;
+  }
+}

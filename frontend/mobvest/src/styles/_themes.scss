@@ -18,19 +18,34 @@
   --blue: #{$secondary-color};
   --black: #{$black};
 
+  --light-color: var(--red);
+
+  --neutral-color: var(--black);
+  --bar-color: var(--black);
+  --line-color: var(--terciary-color);
+
+  // ==============================
+  // H3
+  // ==============================
+
   --h3-white: #{$white};
   --h3-purple: #{$purple};
   --h3-red: #{$primary-color};
   --h3-green: #{$terciary-color};
   --h3-blue: #{$secondary-color};
-
-  --h1-color: var(--white);
-  --h2-color: var(--white);
   --h3-color: #{$secondary-color};
 
-  --neutral-color: var(--black);
-  --bar-color: var(--black);
-  --line-color: var(--terciary-color);
+  // ==============================
+  // H2
+  // ==============================
+
+  --h2-color: var(--white);
+
+  // ==============================
+  // H1
+  // ==============================
+
+  --h1-color: var(--white);
 
   // ==============================
   // XPBar
@@ -78,6 +93,12 @@
   --shadow-blue: #{$secondary-color} 0px 0px 24px;
   --shadow-roxo: #{$modern-color} 0px 0px 24px;
 
+  // ==============================
+  // Modal
+  // ==============================
+
+  --type-switch: var(--red);
+  --modal-label: var(--red);
 
   // ==============================
   // Pie
@@ -102,19 +123,34 @@
 
   --primary-color: #{$modern-color};
 
+  --neutral-color: #{$background-color};
+  --bar-color: #{$bar-color};
+  --line-color: var(--primary-color);
+
+  --light-color: var(--purple);
+
+  // ==============================
+  // H3
+  // ==============================
+
   --h3-white: #{$white};
   --h3-purple: #{$white};
   --h3-red: #{$white};
   --h3-green: #{$white};
   --h3-blue: #{$white};
-
-  --h1-color: var(--purple);
-  --h2-color: var(--white);
   --h3-color: var(--white);
 
-  --neutral-color: #{$background-color};
-  --bar-color: #{$bar-color};
-  --line-color: var(--primary-color);
+  // ==============================
+  // H2
+  // ==============================
+
+  --h2-color: var(--white);
+
+  // ==============================
+  // H1
+  // ==============================
+
+  --h1-color: var(--purple);
 
   // ==============================
   // XPBar
@@ -154,6 +190,12 @@
   --shadow-blue: none;
   --shadow-roxo: none;
 
+  // ==============================
+  // Modal
+  // ==============================
+
+  --type-switch: var(--purple);
+  --modal-label: var(--purple);
 
   // ==============================
   // Pie

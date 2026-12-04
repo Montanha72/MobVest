@@ -1,0 +1,127 @@
+.number_input {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+
+  width: 90%;
+
+  padding: 2vh 1vw;
+
+  background: var(--bar-color);
+  border: 1px solid transparent;
+  border-radius: 3px;
+
+  transition:
+    background 0.2s ease,
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+
+  &:focus-within {
+    border-color: var(--primary-color);
+    background: var(--bar-color);
+  }
+
+  &:hover:not(.disabled) {
+    background: var(--bar-color);
+  }
+}
+
+.input {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+
+  padding: 0;
+
+  border: none;
+  outline: none;
+
+  background: transparent;
+  color: var(--white);
+
+  font-family: var(--body-font);
+  font-size: clamp(0.5rem, 1vw, 2rem);
+
+  &::placeholder {
+    color: color-mix(in srgb, var(--white) 50%, transparent);
+  }
+
+  &:disabled {
+    cursor: not-allowed;
+  }
+
+  // Remove as setas nativas do navegador.
+  &::-webkit-inner-spin-button,
+  &::-webkit-outer-spin-button {
+    margin: 0;
+    appearance: none;
+  }
+
+  &[type="number"] {
+    appearance: textfield;
+  }
+}
+
+.suffix {
+  flex-shrink: 0;
+
+  color: color-mix(in srgb, var(--white) 40%, transparent);
+
+  font-family: var(--body-font);
+  font-size: clamp(0.3rem, 0.8vw, 1rem);
+}
+
+.controls {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+
+  flex-shrink: 0;
+}
+
+.control {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 20px;
+  height: 13px;
+  padding: 0;
+
+  border: none;
+  border-radius: 2px;
+
+  background: transparent;
+  color: color-mix(in srgb, var(--white) 50%, transparent);
+
+  cursor: pointer;
+
+  transition:
+    background 0.15s ease,
+    color 0.15s ease;
+
+  svg {
+    width: 32px;
+    height: 32px;
+  }
+
+  &:hover:not(:disabled) {
+    background: var(--primary-color);
+    color: var(--white);
+  }
+
+  &:disabled {
+    opacity: 0.3;
+    cursor: not-allowed;
+  }
+}
+
+.disabled {
+  background: #1b1b1b;
+  border-color: #292929;
+  opacity: 0.45;
+
+  &:hover {
+    background: #1b1b1b;
+  }
+}
