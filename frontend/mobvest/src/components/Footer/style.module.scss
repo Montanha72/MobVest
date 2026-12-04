@@ -1,0 +1,26 @@
+.footer {
+  margin-top: 4vh;
+  background-color: color-mix(in srgb, var(--bar-color) 80%, transparent);
+  border-top: var(--border-bottom);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  padding: 2vh 1.5vw;
+  box-sizing: border-box;
+  backdrop-filter: blur(16px);
+  border-color: var(--border-red);
+  text-align: center;
+}
+
+.text {
+  font-family: var(--label-font);
+  font-size: clamp(0.2rem, 0.75vw, 1rem);
+  font-weight: 600;
+  color: var(--h3-blue);
+}
+
+.text a {
+  color: var(--primary-color);
+  text-decoration: none;
+}

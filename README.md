@@ -6,6 +6,7 @@ Aplicação de finanças pessoais com dashboard visual e elementos inspirados em
 
 - **Frontend:** React, TypeScript, Vite e Recharts. A tela inicial e o formulário de lançamento existem, mas os números do dashboard são exemplos fixos e o formulário ainda não salva os dados.
 - **Backend:** Spring Boot com dependências de JPA, validação e MySQL. Ainda não há API de domínio nem configuração de conexão com o banco.
+- **MVP definido:** login e resumo com dinheiro total, ganhos, gastos, valor investido e dinheiro disponível (total menos investido).
 - **Requisitos:** protótipo, casos de uso e diagramas ficam em [`docs/requirements`](docs/requirements/). Confira o [`plano de execução`](docs/ROADMAP.md) antes de ampliar o escopo.
 
 ## Estrutura
@@ -44,4 +45,4 @@ Guarde credenciais em variáveis de ambiente ou configuração local ignorada pe
 
 ## Próxima leitura
 
-Siga [`docs/ROADMAP.md`](docs/ROADMAP.md) para decidir o escopo do MVP e avançar do protótipo para uma primeira funcionalidade integrada.
+Siga [`docs/ROADMAP.md`](docs/ROADMAP.md) para definir os indicadores e avançar do protótipo para uma primeira funcionalidade integrada.

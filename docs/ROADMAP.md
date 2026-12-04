@@ -8,16 +8,27 @@ Este roteiro parte do estado atual do repositório: a interface é um protótipo
 - O formulário em `frontend/mobvest/src/components/Modal` monta um objeto e o envia ao `console`; não existe persistência.
 - O backend tem a aplicação Spring Boot inicial e um teste vazio de contexto, mas ainda não tem entidades, repositórios, serviços ou endpoints.
 - O MySQL Connector está declarado, porém não há URL, usuário, senha ou migrações configurados. O backend depende dessa configuração para iniciar.
-- Os diagramas em `docs/requirements` descrevem usuário, renda, gastos, categorias e configuração. A interface também sugere recorrência, cartões e investimentos; confirme se esses itens pertencem ao primeiro MVP.
+- Os diagramas em `docs/requirements` descrevem usuário, renda, gastos, categorias e configuração. A interface também sugere recorrência, cartões e investimentos detalhados; alinhe esses artefatos ao escopo acordado abaixo.
 - O trabalho atual tem arquivos modificados e não rastreados na branch `Frontend`. Preserve esse trabalho antes de qualquer limpeza ampla.
+
+## Escopo acordado para o MVP
+
+- Login para cada usuário.
+- Dashboard com dinheiro total, ganhos, gastos, valor investido e dinheiro disponível.
+- Regra definida: **dinheiro disponível = dinheiro total − valor investido**.
+- Para alimentar os indicadores, a primeira versão também precisa permitir registrar receitas e despesas. O acompanhamento de investimentos pode começar pelo saldo investido total, sem cadastro de ativos individuais.
+- Cartões, recorrências e detalhes de cada investimento ficam fora do MVP inicial, a menos que sejam necessários para calcular os indicadores acima.
 
 ## Passo a passo
 
-### 1. Fechar o escopo do MVP
+### 1. Fechar as definições dos indicadores
 
-Escreva uma lista curta do que precisa funcionar na primeira entrega. Uma sugestão é: cadastro/login, registro de receitas e despesas com valor, descrição, categoria e data, consulta do histórico e dashboard com saldo e totais por período. Decida explicitamente se recorrências, cartões e investimentos entram agora ou ficam para depois.
+O escopo do MVP já está definido acima. Antes de codificar, anote no requisito duas decisões de cálculo:
 
-Compare essa lista com o protótipo e os diagramas. Atualize os requisitos para que todos descrevam o mesmo produto; não comece a criar tabelas antes dessa decisão.
+1. Se ganhos e gastos mostram o mês atual ou o acumulado de todo o histórico. Sugestão: mostrar o mês atual, com seletor de período.
+2. Como o usuário informa o total investido. Sugestão: começar com um saldo total informado pelo usuário e permitir atualizá-lo; o histórico de aportes e resgates pode vir depois.
+
+Depois, compare o requisito com o protótipo e os diagramas e atualize-os para que todos descrevam esse mesmo MVP. O dinheiro total deve incluir a parte disponível e a parte investida para que a regra definida faça sentido.
 
 ### 2. Estabilizar a base do repositório
 
@@ -47,7 +58,7 @@ Implemente primeiro autenticação/autorização e a API de lançamentos necess�
 
 ### 6. Completar o dashboard
 
-Calcule saldo, totais, gráficos e comparações a partir dos lançamentos persistidos. Defina claramente o período de cada indicador e trate moeda e datas de forma consistente. Só depois acrescente recorrências, cartões ou investimentos que tenham sido adiados no MVP.
+Calcule saldo, totais, gráficos e comparações a partir dos dados persistidos. Defina claramente o período de cada indicador e trate moeda e datas de forma consistente. Gestão detalhada de investimentos, recorrências e cartões pode ficar para depois do MVP.
 
 ### 7. Preparar a entrega
 
@@ -55,4 +66,4 @@ Documente como iniciar frontend, backend e banco; mantenha exemplos de configura
 
 ## Próximo passo recomendado
 
-Faça a etapa 1 agora: escolha o que entra no MVP e alinhe o protótipo e os diagramas a essa lista. Em seguida, registre a decisão num commit separado antes de começar a modelagem do banco.
+Faça a etapa 1 agora: defina o período de ganhos/gastos e como será informado o saldo investido. Em seguida, alinhe o protótipo e os diagramas e registre a decisão antes de começar a modelagem do banco.

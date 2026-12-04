@@ -4,6 +4,7 @@ import Header from "./components/Header";
 import Menu from "./components/Menu";
 import Home from "./pages/home";
 import Modal from "./components/Modal";
+import Footer from "./components/Footer";
 
 function App() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
@@ -23,6 +24,7 @@ function App() {
         onModalClose={() => setIsModalOpen((current) => !current)}
       />
       <Home />
+      <Footer />
     </Background>
   );
 }
